@@ -7,7 +7,6 @@ RAW_DIR = Path(__file__).resolve().parents[1] / "data" / "raw"
 SETTINGS = [f"op{i}" for i in range(1, 4)]
 SENSORS = [f"s{i}" for i in range(1, 22)]
 COLUMNS = ["unit", "cycle"] + SETTINGS + SENSORS
-SENSOR_SYMBOL = {k: v.split(" - ")[0] for k, v in SENSOR_NAMES.items()}
 SENSOR_NAMES = {
     "s1": "T2 - Total temperature at fan inlet",
     "s2": "T24 - Total temperature at LPC outlet",
@@ -31,6 +30,7 @@ SENSOR_NAMES = {
     "s20": "W31 - HPT coolant bleed",
     "s21": "W32 - LPT coolant bleed",
 }
+SENSOR_SYMBOL = {k: v.split(" - ")[0] for k, v in SENSOR_NAMES.items()}
 
 RUL_CAP = 125  # piecewise-linear target: early life is treated as "healthy"
 VALID_SPLITS = {"train", "test"}
